@@ -20,3 +20,41 @@ for check in ["spf", "dkim", "dmarc"]:
         print(check.upper(), "passed")
     else:
         print("FLAG:", check.upper(), "did not pass or is missing")
+
+from html.parser import HTMLParser
+from urllib.parse import urlparse
+
+class LinkFinder(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.href = None
+        self.text = ""
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.href = dict(attrs).get("href") or ""
+            self.text = ""
+
+    def handle_data(self, data):
+        if self.href is not None:
+            self.text += data
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.href is not None:
+            self.links.append((self.href, self.text.strip()))
+            self.href = None
+
+def domain(address):
+    if "://" not in address:
+        address = "http://" + address
+    return (urlparse(address).hostname or "").removeprefix("www.")
+
+body = msg.get_body(preferencelist=("html",))
+if body:
+    finder = LinkFinder()
+    finder.feed(body.get_content())
+    for href, text in finder.links:
+        looks_like_address = "." in text and " " not in text
+        if href.startswith("http") and looks_like_address and domain(text) != domain(href):
+            print("FLAG: link shows", text, "but goes to", domain(href))
