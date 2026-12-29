@@ -13,5 +13,6 @@ A small Python tool that flags warning signs of phishing in a saved `.eml` file.
 ## Limits
 It reads the results already in the headers and does not re-verify them.
 Headers can be faked, and a clean result does not mean an email is safe.
+A flagged link is not proof of phishing. Tracking links and subdomains can also trigger it.
 
 The sample emails are made up.
