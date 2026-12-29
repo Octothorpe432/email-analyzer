@@ -1,0 +1,7 @@
+From: Example Bank <support@bank.example>
+Reply-To: helpdesk@other.example
+To: you@example.com
+Subject: Verify your account
+Authentication-Results: mx.example.com; spf=fail; dkim=none; dmarc=fail
+
+Please verify your account today.

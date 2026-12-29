@@ -1,0 +1,6 @@
+From: Example Bank <support@bank.example>
+To: you@example.com
+Subject: Your monthly statement
+Authentication-Results: mx.example.com; spf=pass; dkim=pass; dmarc=pass
+
+Your statement is ready.
