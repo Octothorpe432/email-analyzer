@@ -58,3 +58,10 @@ if body:
         looks_like_address = "." in text and " " not in text
         if href.startswith("http") and looks_like_address and domain(text) != domain(href):
             print("FLAG: link shows", text, "but goes to", domain(href))
+            
+risky = (".exe", ".js", ".vbs", ".scr", ".iso", ".docm", ".xlsm")
+
+for part in msg.iter_attachments():
+    name = part.get_filename() or ""
+    if name.lower().endswith(risky):
+        print("FLAG: risky attachment type:", name)

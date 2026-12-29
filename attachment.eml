@@ -1,0 +1,16 @@
+From: Billing <billing@shop.example>
+To: you@example.com
+Subject: Your invoice
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="XYZ"
+
+--XYZ
+Content-Type: text/plain
+
+Your invoice is attached.
+--XYZ
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename="invoice.pdf.exe"
+
+This is only test text.
+--XYZ--
